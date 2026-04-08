@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthHorizon — Presentazione PNRR Sanità Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0E0D0B;
+  --ink2: #3A3730;
+  --ink3: #7A756C;
+  --gold: #C8A84B;
+  --gold2: #F5EDD0;
+  --blue: #1A3A6B;
+  --blue2: #D8E8F5;
+  --green: #1A5232;
+  --green2: #D8EFE3;
+  --red: #7A1A1A;
+  --red2: #F5D8D8;
+  --cream: #F5F2EB;
+  --white: #FDFCF8;
+  --border: rgba(14,13,11,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 14px;
+}
+
+/* SLIDE CONTAINER */
+.deck {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: flex;
+  animation: slideIn 0.45s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(14,13,11,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(200,168,75,0.2);
+  border-radius: 40px;
+  padding: 10px 20px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: rgba(253,252,248,0.5);
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s;
+  line-height: 1;
+}
+
+.nav-btn:hover { color: var(--gold); }
+
+.nav-counter {
+  font-size: 11px;
+  color: rgba(253,252,248,0.4);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  min-width: 48px;
+  text-align: center;
+}
+
+.nav-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(253,252,248,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-dot.active {
+  background: var(--gold);
+  width: 16px;
+  border-radius: 3px;
+}
+
+/* LOGO BAR */
+.logo-bar {
+  position: fixed;
+  top: 1.5rem;
+  left: 2rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.logo-text span { color: var(--gold); }
+
+.logo-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(200,168,75,0.15);
+  color: var(--gold);
+  border: 1px solid rgba(200,168,75,0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* SLIDE TYPES */
+
+/* ── SLIDE 1: COVER ── */
+.slide-cover {
+  background: var(--ink);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.slide-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(200,168,75,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 80%, rgba(26,58,107,0.15) 0%, transparent 60%);
+}
+
+.cover-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.cover-sub {
+  font-size: 15px;
+  color: rgba(253,252,248,0.5);
+  max-width: 480px;
+  line-height: 1.8;
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.cover-kpis {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  position: relative;
+}
+
+.cover-kpi { text-align: center; }
+
+.cover-kpi-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.cover-kpi-label {
+  font-size: 10px;
+  color: rgba(253,252,248,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 5px;
+}
+
+/* ── SLIDE DARK (default) ── */
+.slide-dark {
+  background: var(--ink);
+  padding: 5rem 5rem 5rem;
+}
+
+/* ── SLIDE LIGHT ── */
+.slide-light {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 5rem;
+}
+
+/* CONTENT ELEMENTS */
+.slide-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.slide-label-dark {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 1rem;
+}
+
+.slide-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.slide-title em { font-style: italic; color: var(--gold); }
+.slide-light .slide-title em { color: var(--blue); }
+
+.slide-body {
+  font-size: 14px;
+  color: rgba(253,252,248,0.6);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.slide-light .slide-body { color: var(--ink3); }
+
+/* TWO COL */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  height: 100%;
+  align-items: center;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* CARDS */
+.module-card {
+  background: rgba(253,252,248,0.04);
+  border: 1px solid rgba(253,252,248,0.08);
+  border-radius: 12px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.module-card:hover { border-color: rgba(200,168,75,0.3); }
+
+.module-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.module-card:hover::before { opacity: 1; }
+
+.module-card-light {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  opacity: 0.4;
+}
+
+.card-icon { font-size: 28px; margin-bottom: 12px; }
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.slide-light .card-title { color: var(--ink); }
+
+.card-desc {
+  font-size: 12px;
+  color: rgba(253,252,248,0.5);
+  line-height: 1.7;
+}
+
+.slide-light .card-desc { color: var(--ink3); }
+
+/* STEP LIST */
+.step-list { margin-top: 1.5rem; }
+
+.step-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(253,252,248,0.06);
+}
+
+.step-item:last-child { border-bottom: none; }
+
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 28px;
+  line-height: 1.2;
+}
+
+.step-content { flex: 1; }
+
+.step-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: rgba(253,252,248,0.5);
+  line-height: 1.6;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: rgba(200,168,75,0.08);
+  border: 1px solid rgba(200,168,75,0.2);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.highlight-box-blue {
+  background: rgba(26,58,107,0.15);
+  border: 1px solid rgba(26,58,107,0.3);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.hb-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.hb-label-blue { color: #6BA3D8; }
+
+.hb-text {
+  font-size: 13px;
+  color: rgba(253,252,248,0.8);
+  line-height: 1.7;
+}
+
+/* ECOSYSTEM */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.eco-item {
+  background: rgba(253,252,248,0.03);
+  border: 1px solid rgba(253,252,248,0.07);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eco-item.featured {
+  background: rgba(200,168,75,0.08);
+  border-color: rgba(200,168,75,0.25);
+}
+
+.eco-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.eco-url {
+  font-size: 10px;
+  color: rgba(253,252,248,0.35);
+}
+
+.eco-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ACCESS BADGE */
+.access-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(26,82,50,0.2);
+  border: 1px solid rgba(26,82,50,0.4);
+  color: #6BD4A0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-top: 1rem;
+}
+
+/* QUOTE */
+.big-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgba(253,252,248,0.85);
+  border-left: 3px solid var(--gold);
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+/* CLOSING */
+.slide-closing {
+  background: var(--ink);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.slide-closing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(200,168,75,0.1) 0%, transparent 65%);
+}
+
+.closing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.closing-title strong {
+  font-weight: 600;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.cta-link {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 14px 36px;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+  text-decoration: none;
+  position: relative;
+}
+
+/* PROGRESS BAR TOP */
+.progress-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+  z-index: 200;
+}
+
+/* KEYBOARD HINT */
+.key-hint {
+  position: fixed;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 10px;
+  color: rgba(253,252,248,0.25);
+  letter-spacing: 0.06em;
+  z-index: 100;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-top" id="progress-top"></div>
+
+<div class="logo-bar">
+  <div class="logo-text">Health<span>Horizon</span></div>
+  <div class="logo-badge">PNRR Sanità</div>
+</div>
+
+<div class="key-hint">← → per navigare · ESC per panoramica</div>
+
+<div class="deck" id="deck">
+
+<!-- ════════════════════════════════
+     SLIDE 1 — COVER
+════════════════════════════════ -->
+<div class="slide slide-cover active" id="slide-1">
+  <div class="cover-eyebrow">Presentazione · HealthHorizon Intelligence Suite</div>
+  <div class="cover-title">
+    <em>PNRR Sanità</em><br>Intelligence Platform
+  </div>
+  <div class="cover-sub">
+    Il primo strumento italiano di AI applicata al monitoraggio, all'analisi e all'eligibilità dei fondi PNRR Missione 6 Salute.
+  </div>
+  <div class="cover-kpis">
+    <div class="cover-kpi">
+      <div class="cover-kpi-num">€15,6 Mld</div>
+      <div class="cover-kpi-label">Missione 6 Salute</div>
+    </div>
+    <div class="cover-kpi">
+      <div class="cover-kpi-num">3</div>
+      <div class="cover-kpi-label">Moduli integrati</div>
+    </div>
+    <div class="cover-kpi">
+      <div class="cover-kpi-num">Dic 2026</div>
+      <div class="cover-kpi-label">Scadenza milestone</div>
+    </div>
+    <div class="cover-kpi">
+      <div class="cover-kpi-num">AI</div>
+      <div class="cover-kpi-label">Claude Powered</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 2 — IL PROBLEMA
+════════════════════════════════ -->
+<div class="slide slide-dark" id="slide-2">
+  <div class="slide-label">Il contesto</div>
+  <div class="slide-title">€15,6 miliardi da spendere.<br><em>Quasi nessuno sa come.</em></div>
+  <div class="slide-body">
+    La Missione 6 del PNRR è la più grande iniezione di risorse nella sanità pubblica italiana degli ultimi decenni. Eppure ASL, ospedali e PA locali si trovano di fronte a un labirinto di misure, scadenze, milestone e requisiti documentali che pochi sanno navigare.
+  </div>
+
+  <div class="three-col" style="margin-top:2.5rem">
+    <div class="module-card">
+      <div class="card-icon">⏰</div>
+      <div class="card-title">Scadenze critiche</div>
+      <div class="card-desc">Milestone PNRR con deadline rigide. Un ritardo può significare la perdita definitiva dei fondi assegnati.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">📑</div>
+      <div class="card-title">Burocrazia complessa</div>
+      <div class="card-desc">Rendicontazione SAL, CUP, delibere, piani gestionali. La documentazione è spesso incompleta o non conforme.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">🗺️</div>
+      <div class="card-title">Frammentazione</div>
+      <div class="card-desc">Dati dispersi tra portali regionali, Italia Domani, AGENAS. Nessun punto unico di monitoraggio.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 3 — COS'È HEALTHHORIZON
+════════════════════════════════ -->
+<div class="slide slide-light" id="slide-3">
+  <div class="two-col">
+    <div>
+      <div class="slide-label-dark">La soluzione</div>
+      <div class="slide-title" style="color:var(--ink)">
+        HealthHorizon —<br><em style="color:var(--blue)">PNRR Sanità Intelligence</em>
+      </div>
+      <div class="slide-body">
+        Una piattaforma web a tre moduli integrati, progettata per direttori generali ASL, responsabili PNRR, DEC e amministratori pubblici che devono monitorare, rendicontare e massimizzare l'accesso ai fondi Missione 6.
+      </div>
+      <div class="highlight-box-blue" style="margin-top:1.5rem">
+        <div class="hb-label hb-label-blue">Disponibile su</div>
+        <div class="hb-text" style="color:var(--ink);font-weight:600">healthhorizon.it</div>
+      </div>
+      <div class="access-badge" style="color:#1A5232">
+        🔐 Accesso su invito · Codice riservato
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--ink);border-radius:14px;padding:2rem;color:var(--white)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem">Stack tecnologico</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-title">Frontend HTML/CSS/JS</div>
+              <div class="step-desc">Interfaccia responsive, nessuna dipendenza esterna, zero latenza lato client</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-title">Backend FastAPI su Render</div>
+              <div class="step-desc">API Python per l'analisi AI, isolata e sicura. La chiave API non è mai esposta</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-title">Claude AI (Anthropic)</div>
+              <div class="step-desc">Modello di linguaggio avanzato per analisi documentale e rendicontazione PNRR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 4 — I TRE MODULI
+════════════════════════════════ -->
+<div class="slide slide-dark" id="slide-4">
+  <div class="slide-label">Funzionalità</div>
+  <div class="slide-title">Tre moduli.<br><em>Un'unica piattaforma.</em></div>
+
+  <div class="three-col">
+    <div class="module-card">
+      <div class="card-num">01</div>
+      <div class="card-icon">📊</div>
+      <div class="card-title">Tracker Missione 6</div>
+      <div class="card-desc">Dashboard in tempo reale sull'avanzamento delle 6 componenti PNRR Salute. Mappa regionale con stato per ogni misura: Case della Comunità, Ospedali di Comunità, COT, Telemedicina, FSE, Ammodernamento tecnologico.</div>
+      <div style="margin-top:1rem;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase">Accesso libero</div>
+    </div>
+    <div class="module-card" style="border-color:rgba(200,168,75,0.25)">
+      <div class="card-num">02</div>
+      <div class="card-icon">🤖</div>
+      <div class="card-title">Assistente AI Rendicontazione</div>
+      <div class="card-desc">Carica i tuoi documenti di progetto PNRR (SAL, delibere, CUP, relazioni). Claude analizza, identifica criticità, lacune documentali, rischi di non conformità e genera una checklist operativa personalizzata.</div>
+      <div style="margin-top:1rem;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase">🔐 Accesso con codice</div>
+    </div>
+    <div class="module-card">
+      <div class="card-num">03</div>
+      <div class="card-icon">📋</div>
+      <div class="card-title">Calcolatore Eligibilità</div>
+      <div class="card-desc">Inserisci tipo di ente, regione, bacino di utenza e aree di interesse. Il sistema identifica istantaneamente le misure PNRR accessibili con importi min/max, scadenze e documentazione necessaria.</div>
+      <div style="margin-top:1rem;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:0.06em;text-transform:uppercase">Accesso libero</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 5 — COME SI USA
+════════════════════════════════ -->
+<div class="slide slide-light" id="slide-5">
+  <div class="two-col">
+    <div>
+      <div class="slide-label-dark">Come si usa</div>
+      <div class="slide-title" style="color:var(--ink)">
+        Tre passi.<br><em style="color:var(--blue)">Zero installazioni.</em>
+      </div>
+      <div class="slide-body">
+        HealthHorizon funziona interamente nel browser. Nessun software da installare, nessun account da creare per i moduli pubblici. L'Assistente AI richiede un codice di accesso personale, distribuito direttamente da HealthHorizon agli enti partner.
+      </div>
+      <div class="highlight-box-blue" style="margin-top:1.5rem;background:rgba(200,168,75,0.08);border-color:rgba(200,168,75,0.2)">
+        <div class="hb-label">Come ottenere il codice</div>
+        <div class="hb-text" style="color:var(--ink2)">Il codice di accesso all'Assistente AI è rilasciato da HealthHorizon su richiesta. Contatta <strong>info@healthhorizon.it</strong> per richiedere l'accesso istituzionale.</div>
+      </div>
+    </div>
+    <div>
+      <div class="step-list" style="color:var(--ink)">
+        <div class="step-item" style="border-color:var(--border)">
+          <div class="step-num" style="color:var(--blue)">1</div>
+          <div class="step-content">
+            <div class="step-title" style="color:var(--ink)">Vai su healthhorizon.it</div>
+            <div class="step-desc">Apri la piattaforma dal browser. Il Tracker M6 è subito visibile con tutti i dati aggiornati.</div>
+          </div>
+        </div>
+        <div class="step-item" style="border-color:var(--border)">
+          <div class="step-num" style="color:var(--blue)">2</div>
+          <div class="step-content">
+            <div class="step-title" style="color:var(--ink)">Scegli il modulo</div>
+            <div class="step-desc">Tracker M6 per monitorare, Calcolatore per verificare l'eligibilità, Assistente AI per analizzare i tuoi documenti.</div>
+          </div>
+        </div>
+        <div class="step-item" style="border-color:var(--border)">
+          <div class="step-num" style="color:var(--blue)">3</div>
+          <div class="step-content">
+            <div class="step-title" style="color:var(--ink)">Per l'AI: inserisci il codice</div>
+            <div class="step-desc">Clicca su "Assistente AI", inserisci il codice personale ricevuto e accedi all'analisi documentale.</div>
+          </div>
+        </div>
+        <div class="step-item" style="border-color:var(--border)">
+          <div class="step-num" style="color:var(--blue)">4</div>
+          <div class="step-content">
+            <div class="step-title" style="color:var(--ink)">Carica e analizza</div>
+            <div class="step-desc">Trascina i documenti PNRR, scegli il tipo di analisi e ricevi il report AI in secondi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 6 — SENTINEL AI + ECOSISTEMA
+════════════════════════════════ -->
+<div class="slide slide-dark" id="slide-6">
+  <div class="slide-label">Il progetto più ampio</div>
+  <div class="slide-title">HealthHorizon fa parte<br>di un <em>ecosistema più grande.</em></div>
+
+  <div class="two-col" style="margin-top:1.5rem;align-items:start">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(253,252,248,0.4);margin-bottom:1rem">QuantumHorizon Intelligence Suite</div>
+      <div class="ecosystem-grid">
+        <div class="eco-item featured">
+          <div class="eco-tag">★ Nuovo</div>
+          <div class="eco-name">HealthHorizon</div>
+          <div class="eco-url">healthhorizon.it</div>
+        </div>
+        <div class="eco-item featured">
+          <div class="eco-tag">In sviluppo</div>
+          <div class="eco-name">Sentinel AI Sanità</div>
+          <div class="eco-url">Area sanitaria</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-tag">Attivo</div>
+          <div class="eco-name">QuantumHorizon</div>
+          <div class="eco-url">quantumhorizon.it</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-tag">Attivo</div>
+          <div class="eco-name">Q-STRATEGIX</div>
+          <div class="eco-url">qstrategix.com</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-tag">Attivo</div>
+          <div class="eco-name">CrisisLab AI</div>
+          <div class="eco-url">quantumcyberlabs.com</div>
+        </div>
+        <div class="eco-item">
+          <div class="eco-tag">Attivo</div>
+          <div class="eco-name">QCryptoHub</div>
+          <div class="eco-url">qcryptohub.com</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="highlight-box" style="margin-top:0">
+        <div class="hb-label">Sentinel AI — Area Sanitaria</div>
+        <div class="hb-text">
+          Il prossimo modulo della famiglia HealthHorizon è <strong>Sentinel AI</strong>, piattaforma di analisi epidemiologica predittiva per la sanità pubblica italiana. Obiettivo: anticipare picchi di domanda, identificare aree di rischio territoriale e supportare la pianificazione sanitaria con modelli AI su dati reali.
+        </div>
+      </div>
+      <div class="big-quote" style="margin-top:1.5rem;font-size:18px">
+        "Non più solo monitoraggio del passato — ma intelligence sul futuro della salute pubblica."
+      </div>
+      <div style="font-size:11px;color:rgba(253,252,248,0.35);margin-top:0.5rem">— Roadmap HealthHorizon 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 7 — TARGET & VALORE
+════════════════════════════════ -->
+<div class="slide slide-dark" id="slide-7">
+  <div class="slide-label">A chi serve</div>
+  <div class="slide-title">Per chi lavora <em>con la PA sanitaria.</em></div>
+
+  <div class="three-col">
+    <div class="module-card">
+      <div class="card-icon">🏛️</div>
+      <div class="card-title">Direttori Generali ASL</div>
+      <div class="card-desc">Monitoraggio in tempo reale dell'avanzamento PNRR della propria ASL. Identificazione rapida dei rischi prima delle verifiche ministeriali.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">📝</div>
+      <div class="card-title">Responsabili PNRR / DEC</div>
+      <div class="card-desc">Analisi AI della documentazione di progetto. Checklist automatica dei documenti mancanti. Supporto alla rendicontazione SAL.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">🏥</div>
+      <div class="card-title">Aziende Ospedaliere / IRCCS</div>
+      <div class="card-desc">Verifica dell'eligibilità alle misure di ammodernamento tecnologico, telemedicina e sicurezza strutturale con importi e scadenze.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">🏙️</div>
+      <div class="card-title">Comuni e Regioni</div>
+      <div class="card-desc">Identificazione delle misure accessibili per Case della Comunità e COT in base al bacino di utenza e alla programmazione regionale.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">💼</div>
+      <div class="card-title">Consulenti e Studi legali PA</div>
+      <div class="card-desc">Strumento di supporto per la verifica di conformità normativa e la costruzione dei dossier di rendicontazione per gli enti clienti.</div>
+    </div>
+    <div class="module-card">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Privati accreditati SSN</div>
+      <div class="card-desc">Verifica dell'accesso alle misure PNRR per strutture private accreditate, in particolare per l'ammodernamento delle grandi apparecchiature.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     SLIDE 8 — CLOSING
+════════════════════════════════ -->
+<div class="slide slide-closing" id="slide-8">
+  <div class="closing-title">
+    La sanità pubblica<br>merita strumenti<br><strong>all'altezza.</strong>
+  </div>
+  <div style="font-size:15px;color:rgba(253,252,248,0.45);line-height:1.8;max-width:480px;position:relative">
+    HealthHorizon è sviluppato da <strong style="color:rgba(253,252,248,0.7)">QuantumHorizon Intelligence</strong> nell'ambito del progetto di area sanitaria digitale italiana, insieme a <strong style="color:rgba(253,252,248,0.7)">Sentinel AI</strong> e alle prossime piattaforme in arrivo.
+  </div>
+  <a href="https://healthhorizon-1.onrender.com" target="_blank" class="cta-link" style="position:relative">
+    Accedi alla piattaforma →
+  </a>
+  <div style="position:relative;margin-top:2rem;font-size:11px;color:rgba(253,252,248,0.2);letter-spacing:0.06em">
+    info@healthhorizon.it · healthhorizon.it
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<nav class="nav">
+  <button class="nav-btn" onclick="prevSlide()">←</button>
+  <div class="nav-dots" id="nav-dots"></div>
+  <span class="nav-counter" id="nav-counter">1 / 8</span>
+  <button class="nav-btn" onclick="nextSlide()">→</button>
+</nav>
+
+<script>
+const TOTAL = 8;
+let current = 1;
+
+function updateUI() {
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    s.classList.toggle('active', i + 1 === current);
+  });
+  document.getElementById('nav-counter').textContent = `${current} / ${TOTAL}`;
+  document.getElementById('progress-top').style.width = `${(current / TOTAL) * 100}%`;
+
+  const dots = document.getElementById('nav-dots');
+  dots.innerHTML = Array.from({length: TOTAL}, (_, i) =>
+    `<div class="nav-dot ${i + 1 === current ? 'active' : ''}" onclick="goTo(${i + 1})"></div>`
+  ).join('');
+}
+
+function nextSlide() {
+  if (current < TOTAL) { current++; updateUI(); }
+}
+
+function prevSlide() {
+  if (current > 1) { current--; updateUI(); }
+}
+
+function goTo(n) { current = n; updateUI(); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+  if (e.key === 'Home') goTo(1);
+  if (e.key === 'End') goTo(TOTAL);
+});
+
+// Swipe support
+let startX = 0;
+document.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (dx < -50) nextSlide();
+  if (dx > 50) prevSlide();
+});
+
+updateUI();
+</script>
+</body>
+</html>
